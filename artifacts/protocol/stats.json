@@ -1,0 +1,12 @@
+{
+  "dataset_root": "artifacts/exported_swebench_verified",
+  "out_root": "artifacts/protocol",
+  "split_name": "verified_test",
+  "scanned_manifest_rows": 500,
+  "instances": 500,
+  "repos": 12,
+  "skipped_rows_by_reason": {},
+  "tasks_path": "artifacts/protocol/tasks/verified_test.jsonl",
+  "labels_path": "artifacts/protocol/labels/verified_test.jsonl",
+  "elapsed_seconds": 0.133
+}

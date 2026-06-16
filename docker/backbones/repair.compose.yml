@@ -1,0 +1,137 @@
+services:
+  glm47:
+    image: vllm/vllm-openai:latest
+    shm_size: "12g"
+    ipc: "host"
+    command:
+      - "--model"
+      - "zai-org/GLM-4.7-Flash"
+      - "--served-model-name"
+      - "GLM-4.7-Flash"
+      - "--api-key"
+      - "no-key"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "5117"
+      - "--gpu-memory-utilization"
+      - "0.93"
+      - "--tensor-parallel-size"
+      - "4"
+      - "--enforce-eager"
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "glm47"
+      - "--default-chat-template-kwargs"
+      - "{\"enable_thinking\": false}"
+    environment:
+      VLLM_WORKER_MULTIPROC_METHOD: "spawn"
+      CUDA_VISIBLE_DEVICES: "0,1,2,3"
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: ["gpu"]
+    ports:
+      - "5117:5117"
+    volumes:
+      - "../../.cache/hf:/root/.cache/huggingface"
+      - "../../opt/templates:/opt/templates"
+    restart: unless-stopped
+
+  qwen3.5-35b-a3b:
+    image: vllm/vllm-openai:nightly
+    shm_size: "12g"
+    ipc: "host"
+    command:
+      - "--model"
+      - "Qwen/Qwen3.5-35B-A3B"
+      - "--served-model-name"
+      - "Qwen3.5-35B-A3B"
+      - "--api-key"
+      - "no-key"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "5120"
+      - "--gpu-memory-utilization"
+      - "0.95"
+      - "--tensor-parallel-size"
+      - "4"
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "qwen3_coder"
+      - "--enforce-eager"
+      - "--enable-prefix-caching"
+      - "--language-model-only"
+      - "--default-chat-template-kwargs"
+      - "{\"enable_thinking\": false}"
+    environment:
+      VLLM_WORKER_MULTIPROC_METHOD: "spawn"
+      CUDA_VISIBLE_DEVICES: "0,1,2,3"
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: ["gpu"]
+    ports:
+      - "5120:5120"
+    volumes:
+      - "../../.cache/hf:/root/.cache/huggingface"
+      - "../../opt/templates:/opt/templates"
+    restart: unless-stopped
+
+  gemma4_26b_a4b:
+    image: vllm/vllm-openai:gemma4
+    shm_size: "12g"
+    ipc: "host"
+    command:
+      - "--model"
+      - "google/gemma-4-26B-A4B-it"
+      - "--served-model-name"
+      - "gemma-4-26B-A4B-it"
+      - "--dtype"
+      - "auto"
+      - "--api-key"
+      - "no-key"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "5119"
+      - "--gpu-memory-utilization"
+      - "0.93"
+      - "--tensor-parallel-size"
+      - "4"
+      - "--max-model-len"
+      - "256000"
+      - "--disable-custom-all-reduce"
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "gemma4"
+      - "--enforce-eager"
+    environment:
+      VLLM_WORKER_MULTIPROC_METHOD: "spawn"
+      CUDA_VISIBLE_DEVICES: "0,1,2,3"
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: ["gpu"]
+    ports:
+      - "5119:5119"
+    volumes:
+      - "../../.cache/hf:/root/.cache/huggingface"
+      - "../../opt/templates:/opt/templates"
+    restart: unless-stopped

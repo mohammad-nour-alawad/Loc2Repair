@@ -1,0 +1,224 @@
+{
+  "arms": {
+    "baseline": {
+      "total_instances": 500,
+      "instances_scored": 414,
+      "resolved_count": 216,
+      "resolved_rate": 0.43,
+      "error_rows": 0,
+      "error_rate": 0.0,
+
+      "avg_elapsed_sec": 662.5,
+
+      "avg_agent_steps": 24.44,
+      "avg_localization_agent_steps": 0.0,
+      "avg_repair_agent_steps": 24.44,
+
+      "avg_total_tokens": 308901.67,
+      "avg_localization_total_tokens": 0.0,
+      "avg_repair_total_tokens": 308901.67,
+
+      "avg_cost_usd": 0.0,
+      "avg_localization_cost_usd": 0.0,
+      "avg_repair_cost_usd": 0.0
+    },
+    "gemma4e4b_loc": {
+      "total_instances": 500,
+      "instances_scored": 450,
+      "resolved_count": 226,
+      "resolved_rate": 0.45,
+      "error_rows": 0,
+      "error_rate": 0.0,
+
+      "avg_elapsed_sec": 592.87,
+
+      "avg_agent_steps": 31.39,
+      "avg_localization_agent_steps": 5.6,
+      "avg_repair_agent_steps": 25.79,
+
+      "avg_total_tokens": 454539.4,
+      "avg_localization_total_tokens": 30857.72,
+      "avg_repair_total_tokens": 423681.67,
+
+      "avg_cost_usd": 0.0,
+      "avg_localization_cost_usd": 0.0,
+      "avg_repair_cost_usd": 0.0
+    },
+    "qwen4b_loc": {
+      "total_instances": 500,
+      "instances_scored": 451,
+      "resolved_count": 239,
+      "resolved_rate": 0.48,
+      "error_rows": 0,
+      "error_rate": 0.0,
+
+      "avg_elapsed_sec": 592.1,
+
+      "avg_agent_steps": 28.04,
+      "avg_localization_agent_steps": 3.12,
+      "avg_repair_agent_steps": 24.91,
+
+      "avg_total_tokens": 373728.31,
+      "avg_localization_total_tokens": 7613.58,
+      "avg_repair_total_tokens": 366114.73,
+
+      "avg_cost_usd": 0.0,
+      "avg_localization_cost_usd": 0.0,
+      "avg_repair_cost_usd": 0.0
+    },
+    "gold_localized": {
+      "total_instances": 500,
+      "instances_scored": 466,
+      "resolved_count": 249,
+      "resolved_rate": 0.5,
+      "error_rows": 0,
+      "error_rate": 0.0,
+
+      "avg_elapsed_sec": 521.49,
+
+      "avg_agent_steps": 23.96,
+      "avg_localization_agent_steps": 0.0,
+      "avg_repair_agent_steps": 23.96,
+
+      "avg_total_tokens": 355215.73,
+      "avg_localization_total_tokens": 0.0,
+      "avg_repair_total_tokens": 355215.73,
+
+      "avg_cost_usd": 0.0,
+      "avg_localization_cost_usd": 0.0,
+      "avg_repair_cost_usd": 0.0
+    }
+  },
+  "paired": {
+    "baseline_vs_gemma4e4b_loc": {
+      "left": "baseline",
+      "right": "gemma4e4b_loc",
+      "paired_instances": 385,
+      "delta_resolved_rate": -0.02,
+      "mcnemar_like": {
+        "both_resolved": 165,
+        "left_only_resolved": 44,
+        "right_only_resolved": 37,
+        "neither_resolved": 139
+      },
+
+      "delta_avg_elapsed_sec": -102.67,
+
+      "delta_avg_agent_steps": 6.07,
+      "delta_avg_localization_agent_steps": 0.0,
+      "delta_avg_repair_agent_steps": 0.49,
+
+      "delta_avg_total_tokens": 120977.55,
+      "delta_avg_localization_total_tokens": 0.0,
+      "delta_avg_repair_total_tokens": 91081.96,
+
+      "delta_avg_cost_usd": 0.0,
+      "delta_avg_localization_cost_usd": 0.0,
+      "delta_avg_repair_cost_usd": 0.0
+    },
+    "baseline_vs_qwen4b_loc": {
+      "left": "baseline",
+      "right": "qwen4b_loc",
+      "paired_instances": 382,
+      "delta_resolved_rate": 0.02,
+      "mcnemar_like": {
+        "both_resolved": 173,
+        "left_only_resolved": 34,
+        "right_only_resolved": 43,
+        "neither_resolved": 132
+      },
+
+      "delta_avg_elapsed_sec": -107.9,
+
+      "delta_avg_agent_steps": 2.62,
+      "delta_avg_localization_agent_steps": 0.0,
+      "delta_avg_repair_agent_steps": -0.5,
+
+      "delta_avg_total_tokens": 37753.74,
+      "delta_avg_localization_total_tokens": 0.0,
+      "delta_avg_repair_total_tokens": 30215.16,
+
+      "delta_avg_cost_usd": 0.0,
+      "delta_avg_localization_cost_usd": 0.0,
+      "delta_avg_repair_cost_usd": 0.0
+    },
+    "baseline_vs_gold_localized": {
+      "left": "baseline",
+      "right": "gold_localized",
+      "paired_instances": 394,
+      "delta_resolved_rate": 0.05,
+      "mcnemar_like": {
+        "both_resolved": 181,
+        "left_only_resolved": 29,
+        "right_only_resolved": 47,
+        "neither_resolved": 137
+      },
+
+      "delta_avg_elapsed_sec": -192.91,
+
+      "delta_avg_agent_steps": -1.64,
+      "delta_avg_localization_agent_steps": 0.0,
+      "delta_avg_repair_agent_steps": -1.64,
+
+      "delta_avg_total_tokens": 3120.39,
+      "delta_avg_localization_total_tokens": 0.0,
+      "delta_avg_repair_total_tokens": 3120.39,
+
+      "delta_avg_cost_usd": 0.0,
+      "delta_avg_localization_cost_usd": 0.0,
+      "delta_avg_repair_cost_usd": 0.0
+    },
+    "gemma4e4b_loc_vs_gold_localized": {
+      "left": "gemma4e4b_loc",
+      "right": "gold_localized",
+      "paired_instances": 427,
+      "delta_resolved_rate": 0.06,
+      "mcnemar_like": {
+        "both_resolved": 181,
+        "left_only_resolved": 31,
+        "right_only_resolved": 55,
+        "neither_resolved": 160
+      },
+
+      "delta_avg_elapsed_sec": -82.55,
+
+      "delta_avg_agent_steps": -7.78,
+      "delta_avg_localization_agent_steps": 0.0,
+      "delta_avg_repair_agent_steps": -2.22,
+
+      "delta_avg_total_tokens": -111235.64,
+      "delta_avg_localization_total_tokens": 0.0,
+      "delta_avg_repair_total_tokens": -80977.34,
+
+      "delta_avg_cost_usd": 0.0,
+      "delta_avg_localization_cost_usd": 0.0,
+      "delta_avg_repair_cost_usd": 0.0
+    },
+    "qwen4b_loc_vs_gold_localized": {
+      "left": "qwen4b_loc",
+      "right": "gold_localized",
+      "paired_instances": 421,
+      "delta_resolved_rate": 0.02,
+      "mcnemar_like": {
+        "both_resolved": 187,
+        "left_only_resolved": 37,
+        "right_only_resolved": 46,
+        "neither_resolved": 151
+      },
+
+      "delta_avg_elapsed_sec": -81.86,
+
+      "delta_avg_agent_steps": -4.59,
+      "delta_avg_localization_agent_steps": 0.0,
+      "delta_avg_repair_agent_steps": -1.48,
+
+      "delta_avg_total_tokens": -40712.48,
+      "delta_avg_localization_total_tokens": 0.0,
+      "delta_avg_repair_total_tokens": -33224.1,
+
+      "delta_avg_cost_usd": 0.0,
+      "delta_avg_localization_cost_usd": 0.0,
+      "delta_avg_repair_cost_usd": 0.0
+    }
+  }
+}

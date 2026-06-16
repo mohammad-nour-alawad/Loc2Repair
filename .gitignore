@@ -1,0 +1,63 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE / OS noise
+.DS_Store
+.idea/
+.vscode/
+
+# Project artifacts
+artifacts/**
+!artifacts/paper/
+!artifacts/paper/**
+!artifacts/protocol/
+!artifacts/protocol/**
+
+# Keep only compact summary JSONs under runs/
+!artifacts/runs/
+artifacts/runs/**
+!artifacts/runs/*/
+!artifacts/runs/*/eval.summary.json
+!artifacts/runs/*/eval.summary.complete.json
+!artifacts/runs/*/*/
+!artifacts/runs/*/*/eval.summary.localization.json
+!artifacts/runs/*/*/eval.summary.localization.complete.json
+!artifacts/runs/*/*/baseline.harness.eval.jsonl
+!artifacts/runs/*/*/swebench.harness.raw.json
+
+# Bulky runtime logs are always externalized
+artifacts/harness_logs/**
+logs/
+
+# Temporary files
+*.log
+*.tmp
+
+
+.venv-linux
+wheelhouse
+.venv-wheel311
+
+test.py
+tmp-imp.md
+artifacts.zip

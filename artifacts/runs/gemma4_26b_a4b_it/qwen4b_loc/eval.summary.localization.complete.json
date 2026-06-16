@@ -1,0 +1,34 @@
+{
+  "arms": {
+    "localized": {
+      "instances_scored": 451,
+      "missing_label_rows": 0,
+      "attempted_rows": 451,
+      "localization_error_rows": 0,
+      "localization_error_rate": 0.0,
+      "localization_status_counts": {
+        "ok": 451
+      },
+      "prediction_non_empty_rate": 1.0,
+      "precision": 0.61,
+      "recall": 0.62,
+      "f1": 0.6,
+      "exact_match": 0.5,
+      "micro_precision": 0.54,
+      "micro_recall": 0.57,
+      "micro_f1": 0.55,
+      "hit_at_1": 0.63,
+      "hit_at_3": 0.66,
+      "hit_at_5": 0.67,
+      "mrr": 0.65,
+      "avg_elapsed_sec": 17.02,
+      "usage_instances": 451,
+      "avg_agent_steps": 3.12,
+      "avg_input_tokens": 7091.97,
+      "avg_output_tokens": 521.61,
+      "avg_total_tokens": 7613.58,
+      "cost_instances": 451,
+      "avg_cost_usd": 0.0
+    }
+  }
+}

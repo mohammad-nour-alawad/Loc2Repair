@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.26.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "loc2repair"
+version = "0.1.0"
+description = "Benchmark pipeline for localization-assisted code repair on SWE-bench Verified style tasks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Mohammad Nour Al Awad" },
+  { name = "Sergey Ivanov" },
+]
+dependencies = [
+  "datasets>=2.21.0",
+  "mini-swe-agent==1.17.5",
+  "platformdirs==4.9.4",
+  "pygments>=2.19.2,<3",
+  "python-dotenv>=1.0.1",
+  "requests>=2.31.0",
+  "swebench==4.1.0",
+  "typing_extensions>=4.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.11.2",
+  "pytest>=8.3.3",
+  "ruff>=0.8.2",
+  "types-requests>=2.32.0.20250328",
+]
+
+[project.scripts]
+loc2repair = "loc2repair.cli.main:main"
+loc2repair-agent = "loc2repair.runtime.agent_runner:main"
+loc2repair-eval = "loc2repair.evaluation.protocol_eval:main"
+loc2repair-export = "loc2repair.dataset.swebench_export:main"
+loc2repair-harness = "loc2repair.evaluation.harness_io:main"
+loc2repair-localizer = "loc2repair.localization.runner_entry:main"
+loc2repair-prepare = "loc2repair.dataset.protocol_prepare:main"
+loc2repair-summarize-runs = "loc2repair.tools.summarize_runs:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/loc2repair"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+packages = ["loc2repair"]
+ignore_missing_imports = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
